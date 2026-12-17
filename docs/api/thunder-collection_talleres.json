@@ -1,0 +1,113 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Centro Cultural Casa Sur - API Talleres",
+  "dateExported": "2026-12-17T10:00:00.000Z",
+  "version": "1.1",
+  "requests": [
+    {
+      "name": "Listar talleres -> 200",
+      "url": "http://127.0.0.1:8000/api/talleres",
+      "method": "GET",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "name": "Detalle de taller -> 200",
+      "url": "http://127.0.0.1:8000/api/talleres/1",
+      "method": "GET",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "name": "Taller inexistente -> 404",
+      "url": "http://127.0.0.1:8000/api/talleres/99999",
+      "method": "GET",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "name": "Crear taller válido -> 201",
+      "url": "http://127.0.0.1:8000/api/talleres",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"docente_id\": 1,\n  \"nombre\": \"Encuadernación Artesanal\",\n  \"descripcion\": \"Cosido copto y tapas duras en tela.\",\n  \"categoria\": \"Artes Plásticas\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"17:30\",\n  \"duracion_minutos\": 120,\n  \"cupo\": 10,\n  \"precio\": 26500,\n  \"fecha_inicio\": \"2027-01-15\"\n}"
+      }
+    },
+    {
+      "name": "Crear taller inválido -> 422",
+      "url": "http://127.0.0.1:8000/api/talleres",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"\",\n  \"cupo\": 50\n}"
+      }
+    },
+    {
+      "name": "Editar taller -> 200",
+      "url": "http://127.0.0.1:8000/api/talleres/12",
+      "method": "PUT",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"docente_id\": 3,\n  \"nombre\": \"Cianotipia y Procesos Históricos\",\n  \"descripcion\": \"Edición actualizada con materiales incluidos.\",\n  \"categoria\": \"Fotografía\",\n  \"dia_semana\": \"Viernes\",\n  \"hora_inicio\": \"16:30\",\n  \"duracion_minutos\": 120,\n  \"cupo\": 12,\n  \"precio\": 32000,\n  \"fecha_inicio\": \"2027-01-20\"\n}"
+      }
+    },
+    {
+      "name": "Eliminar taller con inscriptos -> 409",
+      "url": "http://127.0.0.1:8000/api/talleres/1",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "name": "Eliminar taller vacío -> 204",
+      "url": "http://127.0.0.1:8000/api/talleres/12",
+      "method": "DELETE",
+      "headers": [
+        { "name": "Accept", "value": "application/json" }
+      ]
+    },
+    {
+      "name": "Inscribir alumno válido -> 201",
+      "url": "http://127.0.0.1:8000/api/talleres/2/inscripciones",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre_alumno\": \"Sofía Martínez\",\n  \"email\": \"sofia.martinez@ejemplo.com\",\n  \"telefono\": \"11 5555-8899\"\n}"
+      }
+    },
+    {
+      "name": "Inscribir en taller completo -> 422",
+      "url": "http://127.0.0.1:8000/api/talleres/1/inscripciones",
+      "method": "POST",
+      "headers": [
+        { "name": "Accept", "value": "application/json" },
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre_alumno\": \"Lucas Gómez\",\n  \"email\": \"lucas.gomez@ejemplo.com\"\n}"
+      }
+    }
+  ]
+}

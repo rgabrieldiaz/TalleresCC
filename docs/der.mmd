@@ -1,0 +1,38 @@
+erDiagram
+    docentes ||--o{ talleres : "dicta (1:N)"
+    talleres ||--o{ inscripciones : "recibe (1:N)"
+
+    docentes {
+        bigint id PK
+        string nombre
+        string email UK
+        string especialidad
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    talleres {
+        bigint id PK
+        bigint docente_id FK
+        string nombre
+        text descripcion "nullable"
+        string categoria
+        string dia_semana
+        time hora_inicio
+        smallint duracion_minutos
+        tinyint cupo
+        decimal precio "10,2"
+        date fecha_inicio
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    inscripciones {
+        bigint id PK
+        bigint taller_id FK "UK compuesto (taller_id, email)"
+        string nombre_alumno
+        string email "UK compuesto (taller_id, email)"
+        string telefono "nullable"
+        timestamp created_at
+        timestamp updated_at
+    }
