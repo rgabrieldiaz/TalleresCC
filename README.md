@@ -135,4 +135,4 @@ Colección exportada para Thunder Client en [`docs/api/thunder-collection_taller
 ---
 
 ## 7. Video Demostrativo
-- **Enlace al Video (4 a 6 min):** *(Pendiente de carga en YouTube)*
+- **Enlace al Video (04:08 min):** https://youtu.be/8mBM6ycOBJU
