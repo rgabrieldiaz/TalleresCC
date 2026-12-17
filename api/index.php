@@ -16,10 +16,14 @@ if (getenv('VERCEL')) {
     putenv('DB_CONNECTION=sqlite');
     putenv("DB_DATABASE={$dbPath}");
     putenv('APP_KEY=base64:2fG8kL9mN0pQ1rS2tU3vW4xY5zA6bC7dE8fG9hI0jK1=');
+    putenv('APP_DEBUG=true');
 
-    $needsSeed = !file_exists($dbPath);
-    if ($needsSeed) {
+    if (!file_exists($dbPath)) {
         touch($dbPath);
+        require __DIR__ . '/../vendor/autoload.php';
+        $app = require __DIR__ . '/../bootstrap/app.php';
+        $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+        $kernel->call('migrate:fresh', ['--seed' => true, '--force' => true]);
     }
 }
 
